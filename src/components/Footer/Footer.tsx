@@ -28,7 +28,7 @@ export function Footer() {
           <img src={linkedin} alt="Linkedin" />
         </a>
         <a
-          href="https://github.com/IT20642914/"
+          href="https://github.com/AvishkaG-Dev/"
           target="_blank"
           rel="noreferrer"
         >

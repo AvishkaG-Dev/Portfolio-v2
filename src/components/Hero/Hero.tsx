@@ -19,10 +19,10 @@ export function Hero() {
           <h1>Avishka Chanaka</h1>
         </ScrollAnimation>
         <ScrollAnimation animateIn="fadeInUp" delay={0.4 * 1000}>
-          <h3>Full Stack Software Engineer</h3>
+          <h3>Senior Software Engineer</h3>
         </ScrollAnimation>
         <ScrollAnimation animateIn="fadeInUp" delay={0.6 * 1000}>
-          <p className="small-resume">Over 3 Years of Experience</p>
+          <p className="small-resume">Over 4 Years of Experience</p>
         </ScrollAnimation>
         <ScrollAnimation animateIn="fadeInUp" delay={0.8 * 1000}>
           <BrowserRouter>
@@ -38,7 +38,7 @@ export function Hero() {
         <img src={linkedin} alt="Linkedin" />
       </a>
         <a
-          href="https://github.com/IT20642914"
+          href="https://github.com/AvishkaG-Dev"
           target="_blank"
           rel="noreferrer"
         >

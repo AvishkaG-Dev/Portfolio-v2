@@ -53,14 +53,6 @@ export function Certifications() {
       image: JavaCertificate,
     },
     {
-      name: "Java (Basic)",
-      issuer: "HackerRank",
-      date: "2023-NOV-30",
-      description: "It covers basic topics in Java language such as data structures, inheritance, exception handling.",
-      link: "https://www.hackerrank.com/certificates/2c4c1c7186a2",
-      image: JavaCertificate,
-    },
-    {
       name: "SQL (Basic)",
       issuer: "HackerRank",
       date: "2023-NOV-30",

@@ -92,9 +92,9 @@ export function About() {
         </ScrollAnimation>
         <ScrollAnimation animateIn="fadeInLeft" delay={0.1 * 1000}>
           <p>
-            Full-stack Software Engineer with over 3 years of hands-on
-            experience designing and building scalable web and mobile
-            applications using <strong>React</strong>, <strong>Node.js</strong>,
+            Senior full-stack Software Engineer at <strong>99x</strong> with
+            over 4 years of hands-on experience designing and building
+            scalable web and mobile applications using <strong>React</strong>, <strong>Node.js</strong>,
             <strong> TypeScript</strong>, <strong>.NET Core</strong>, and
             <strong> Spring Boot</strong>.
           </p>
@@ -108,6 +108,14 @@ export function About() {
             <strong> microservices</strong>,{" "}
             <strong>Microsoft Graph API</strong>, and <strong>OAuth 2.0</strong>
             .
+          </p>
+        </ScrollAnimation>
+        <ScrollAnimation animateIn="fadeInLeft" delay={0.25 * 1000}>
+          <p>
+            Experienced in <strong>integrating AI services</strong> into
+            application workflows, and in using coding agents for features,
+            debugging, refactoring and testing while reviewing the generated
+            code for correctness, security and maintainability.
           </p>
         </ScrollAnimation>
         <ScrollAnimation animateIn="fadeInLeft" delay={0.3 * 1000}>

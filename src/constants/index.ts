@@ -2,6 +2,7 @@ import sliit from "../assets/company/sliit.png";
 import school from "../assets/company/school.png";
 import tecciance from "../assets/company/tecciance.png";
 import acentura from "../assets/company/acentura.png";
+import logo99x from "../assets/company/99x.png";
 import addovation from "../assets/company/addovation.png";
 import digiratina from "../assets/company/digiratina.png";
 import soniclabs from "../assets/company/soniclabs.jpg";
@@ -69,11 +70,26 @@ const education = [
 
 const experiences = [
   {
-    title: "Software Engineer — Addovation",
+    title: "Senior Software Engineer",
+    company_name: "99x",
+    icon: logo99x,
+    iconBg: "#FFFFFF",
+    date: "April 2026 – Present",
+    points: [
+      "Contributed to AreaSim, a workplace analytics platform with AI-powered features supporting office utilisation analysis and space planning.",
+      "Worked on project and space management, including buildings, floors, rooms, zones and occupancy tracking.",
+      "Contributed to bilingual employee surveys and before-and-after workplace analytics.",
+      "Supported interactive floor-plan visualisation and room planning.",
+      "Worked on automated Word reports with charts, utilisation statistics and survey findings.",
+      "Contributed to role-based access, account management and Stripe subscriptions.",
+    ],
+  },
+  {
+    title: "Software Engineer",
     company_name: "Addovation",
     icon: addovation,
     iconBg: "#383E56",
-    date: "July 2025 – Present",
+    date: "July 2025 – April 2026",
     points: [
       "Contributed to wrapping the IFS Document Management System and building Microsoft Office add-ins for Word, Excel, PowerPoint, and Outlook.",
       "Developed scalable front-end modules using React, Redux Toolkit, and Fluent UI, with seamless Office integration.",
@@ -84,13 +100,13 @@ const experiences = [
     ],
   },
   {
-    title: "Software Engineer",
+    title: "Full Stack Software Engineer",
     company_name: "Sonic Labs",
     icon: soniclabs, // make sure to define this icon
     iconBg: "#383E56",
-    date: "November 2024 - Present",
+    date: "November 2024 - June 2025",
     points: [
-      "Working directly with UK clients on full-stack projects using .NET Core and React.",
+      "Worked directly with UK clients on full-stack projects using .NET Core and React.",
       "Built and maintained a multi-tenant admin portal with Azure services and Azure Functions.",
       "Managed application deployment and resource scaling through Azure infrastructure.",
       "Integrated Microsoft Graph API and implemented OAuth 2.0 for secure authentication.",
@@ -181,6 +197,22 @@ const testimonials = [
 
 const projects = [
   {
+    title: "AreaSim",
+    description:
+      "Workplace analytics and space-planning platform. Turns occupancy counts and staff surveys into floor-plan visuals and automated Word reports, with role-based access and subscription-gated modules.",
+    tags: ["React", "Konva", ".NET", "Stripe"],
+    Category: "Company Project — 99x",
+    images: [defaltImage],
+  },
+  {
+    title: "AddoShare",
+    description:
+      "IFS document management inside Microsoft Office. Word, Excel, PowerPoint and Outlook add-ins with SSO, version control and large-file handling in a multi-tenant setup.",
+    tags: ["React", ".NET Core", "Microsoft Graph", "Cosmos DB", "Azure"],
+    Category: "Company Project — Addovation",
+    images: [defaltImage],
+  },
+  {
     title: "Capex",
     description:
       "Capital expenditure management web application for the CAPEX company. Enables users, agents, and administrators to request, review, and approve building/architectural modifications and new additions. Provides role-based workflows, versioned change requests, attachments, audit trails, and a modern TypeScript frontend.",
@@ -236,7 +268,6 @@ const projects = [
       "Developed a web application for managing employees and projects, featuring role-based access controls, project tracking, and reporting functionalities, designed to enhance team productivity and streamline project management.",
     tags: ["React", "Node.js", "MongoDB"],
     githubLink: "https://github.com/SECLK-ORG/SECLK-Front-End",
-    liveLink: "https://seclk.up.railway.app/",
     Category: "FreeLance Project",
     images: [
       SeConsultantsImage1,
@@ -260,7 +291,7 @@ const projects = [
       "GitHub",
       "Azure",
     ],
-    githubLink: "https://github.com/IT20642914/EAD_WEB",
+    githubLink: "https://github.com/AvishkaG-Dev/EAD_WEB",
     Category: "University Project",
     images: [
       trainManagementImage1,
@@ -275,7 +306,7 @@ const projects = [
     description:
       "A Tic-Tac-Toe game built as part of a React course, showcasing state management, component lifecycle, and interactivity in React. It was implemented using Vite for fast development and optimized performance.",
     tags: ["React", "Vite", "CSS", "JavaScript"],
-    githubLink: "https://github.com/IT20642914/React-course-pr2.git",
+    githubLink: "https://github.com/AvishkaG-Dev/React-course-pr2.git",
     liveLink: "https://react-course-pr2.vercel.app/",
     Category: "React Course Project",
     images: [
@@ -290,7 +321,7 @@ const projects = [
     description:
       "This project is a simple Quiz Application built with React as part of a React course and deployed using Vercel. The app focuses on state management, components, and hooks. Users are presented with a set of questions and must answer them within the given time limit. At the end of the quiz, a summary of the user's performance is shown, including correct, incorrect, and skipped answers.",
     tags: ["React", "Vite", "CSS", "JavaScript"],
-    githubLink: "https://github.com/IT20642914/React-course-pr6",
+    githubLink: "https://github.com/AvishkaG-Dev/React-course-pr6",
     liveLink: "https://react-course-pr6.vercel.app/",
     Category: "React Course Project",
     images: [ReactCourseProject6Img1, ReactCourseProject6Img2],
@@ -300,7 +331,7 @@ const projects = [
     description:
       "A React project built as part of a React course, showcasing essential concepts of React development. It was configured using Vite for optimized development and faster build processes.",
     tags: ["React", "Vite", "CSS", "JavaScript"],
-    githubLink: "https://github.com/IT20642914/React-course-pr1.git",
+    githubLink: "https://github.com/AvishkaG-Dev/React-course-pr1.git",
     liveLink: "https://react-course-pr1.vercel.app/",
     Category: "React Course Project ",
     images: [ReactCourseProject1Img1, ReactCourseProject1Img2],
@@ -373,7 +404,7 @@ const projects = [
       "requests",
       "numpy",
     ],
-    githubLink: "https://github.com/IT20642914/FaceRecognizerAndAuthenticater",
+    githubLink: "https://github.com/AvishkaG-Dev/FaceRecognizerAndAuthenticater",
     Category: "University Project",
     images: [faceRecognizerImage],
   },
