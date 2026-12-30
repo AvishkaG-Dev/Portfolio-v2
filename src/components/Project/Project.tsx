@@ -1,190 +1,132 @@
-import { SetStateAction, useState } from "react";
+import { useState } from "react";
 import { Container } from "./styles";
 import githubIcon from "../../assets/github.svg";
 import LiveIcon from "../../assets/live-svgrepo-com.svg";
-import ScrollAnimation from "react-animate-on-scroll";
+import { Reveal } from "../Reveal/Reveal";
+import { Lightbox } from "../Lightbox/Lightbox";
 import { projects } from "../../constants/index";
 
+const INITIAL_COUNT = 6;
+
 export function Project() {
-  // Initialize a state to track the current image index for each project
-  const [currentImageIndex, setCurrentImageIndex] = useState(
-    projects.map(() => 0) // Create an array of 0s, one for each project
-  );
-
-  // State to handle full-screen image modal
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [modalImage, setModalImage] = useState("");
-  const [modalProjectIndex, setModalProjectIndex] = useState(0);
-
-  // State to track whether to show all projects or only 8
+  // Current image of each project, by position in the list
+  const [imageIndex, setImageIndex] = useState(() => projects.map(() => 0));
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [showAll, setShowAll] = useState(false);
 
-  // Function to handle showing all projects
-  const handleToggleShowAll = () => {
-    setShowAll((prevShowAll) => !prevShowAll);
-  };
-
-  // Function to handle next image for project cards
-  const handleNextImage = (index: number) => {
-    setCurrentImageIndex((prev) =>
-      prev.map((imgIndex, i) =>
-        i === index ? (imgIndex + 1) % projects[index].images.length : imgIndex
-      )
+  const step = (project: number, by: number) => {
+    const count = projects[project].images.length;
+    setImageIndex((prev) =>
+      prev.map((image, i) => (i === project ? (image + by + count) % count : image))
     );
   };
 
-  // Function to handle previous image for project cards
-  const handlePrevImage = (index: number) => {
-    setCurrentImageIndex((prev) =>
-      prev.map((imgIndex, i) =>
-        i === index
-          ? (imgIndex - 1 + projects[index].images.length) %
-            projects[index].images.length
-          : imgIndex
-      )
-    );
-  };
-
-  // Function to open modal
-  const handleOpenModal = (
-    image: SetStateAction<string>,
-    index: SetStateAction<number>
-  ) => {
-    setModalImage(image);
-    setModalProjectIndex(index);
-    setIsModalOpen(true);
-  };
-
-  // Function to close modal
-  const handleCloseModal = () => {
-    setIsModalOpen(false);
-    setModalImage("");
-  };
-
-  // Function to handle next image in modal
-  const handleNextImageModal = () => {
-    const nextIndex =
-      (currentImageIndex[modalProjectIndex] + 1) %
-      projects[modalProjectIndex].images.length;
-    setCurrentImageIndex((prev) =>
-      prev.map((imgIndex, i) =>
-        i === modalProjectIndex ? nextIndex : imgIndex
-      )
-    );
-    setModalImage(projects[modalProjectIndex].images[nextIndex]);
-  };
-
-  // Function to handle previous image in modal
-  const handlePrevImageModal = () => {
-    const prevIndex =
-      (currentImageIndex[modalProjectIndex] -
-        1 +
-        projects[modalProjectIndex].images.length) %
-      projects[modalProjectIndex].images.length;
-    setCurrentImageIndex((prev) =>
-      prev.map((imgIndex, i) =>
-        i === modalProjectIndex ? prevIndex : imgIndex
-      )
-    );
-    setModalImage(projects[modalProjectIndex].images[prevIndex]);
-  };
-
-  // Limit the projects displayed based on `showAll` state
-  const displayedProjects = showAll ? projects : projects.slice(0, 6);
+  const displayedProjects = showAll ? projects : projects.slice(0, INITIAL_COUNT);
+  const openProject = openIndex === null ? null : projects[openIndex];
 
   return (
     <Container id="project">
       <h2>Projects & Contributions</h2>
       <div className="projects">
         {displayedProjects.map((project, index) => (
-          <ScrollAnimation
-            animateIn="fadeInUp"
-            animateOnce={true}
-            key={index}
-            className="project"
-          >
+          <Reveal key={project.title} className="project">
             <header>
-              <div style={{ display: "-ms-grid" }}>
+              <div>
                 <h3 className="Project-title">{project.title}</h3>
                 <p className="Project-category">{project.Category}</p>
               </div>
               <div className="project-links">
                 {project.githubLink && (
                   <a href={project.githubLink} target="_blank" rel="noreferrer">
-                    <img src={githubIcon} alt="GitHub" />
+                    <img src={githubIcon} alt={`${project.title} on GitHub`} />
                   </a>
                 )}
                 {project.liveLink && (
                   <a href={project.liveLink} target="_blank" rel="noreferrer">
-                    <img src={LiveIcon} alt="LiveIcon" />
+                    <img src={LiveIcon} alt={`${project.title} live site`} />
                   </a>
                 )}
               </div>
             </header>
 
             <div className="image-container">
-              <img
-                src={project.images[currentImageIndex[index]]}
-                alt={project.title}
-              />
-              {project.Category && (
-                <span className="category-pill">{project.Category}</span>
-              )}
-              <div className="image-controls">
-                <button onClick={() => handlePrevImage(index)}>Prev</button>
+              {project.images.length > 0 ? (
                 <button
-                  className="view-button"
-                  onClick={() =>
-                    handleOpenModal(
-                      project.images[currentImageIndex[index]],
-                      index
-                    )
-                  }
+                  type="button"
+                  className="image-button"
+                  aria-label={`Enlarge ${project.title} screenshot`}
+                  onClick={() => setOpenIndex(index)}
                 >
-                  View
+                  <img
+                    src={project.images[imageIndex[index]]}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </button>
-                <button onClick={() => handleNextImage(index)}>Next</button>
-              </div>
+              ) : (
+                <div className="placeholder" aria-hidden="true">
+                  {project.title}
+                </div>
+              )}
+              {project.images.length > 1 && (
+                <div className="image-controls">
+                  <button
+                    type="button"
+                    aria-label={`Previous ${project.title} image`}
+                    onClick={() => step(index, -1)}
+                  >
+                    ‹
+                  </button>
+                  <span>
+                    {imageIndex[index] + 1} / {project.images.length}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label={`Next ${project.title} image`}
+                    onClick={() => step(index, 1)}
+                  >
+                    ›
+                  </button>
+                </div>
+              )}
             </div>
 
-            <p>{project.description}</p>
+            <p className="description">{project.description}</p>
 
-            <footer>
-              <ul className="tech-list">
-                {project.tags?.map((tag, i) => (
-                  <li key={i}>{tag}</li>
-                ))}
-              </ul>
-            </footer>
-          </ScrollAnimation>
+            <ul className="tech-list">
+              {project.tags.map((tag) => (
+                <li key={tag}>{tag}</li>
+              ))}
+            </ul>
+          </Reveal>
         ))}
       </div>
 
-      {/* Show "View All" or "Show Less" button */}
       <div className="show-all-container">
-        <button onClick={handleToggleShowAll}>
+        <button type="button" onClick={() => setShowAll(!showAll)}>
           {showAll ? "Show Less" : "View All Projects"}
         </button>
       </div>
 
-      {/* Full-screen modal for viewing images */}
-      {isModalOpen && (
-        <div className="modal" onClick={handleCloseModal}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <span className="close-button" onClick={handleCloseModal}>
-              &times;
-            </span>
-            <img src={modalImage} alt="Full view" />
-            <div className="image-controls">
-              <button className="view-button" onClick={handlePrevImageModal}>
+      {openProject && openIndex !== null && (
+        <Lightbox label={openProject.title} onClose={() => setOpenIndex(null)}>
+          <h3>{openProject.title}</h3>
+          <img
+            src={openProject.images[imageIndex[openIndex]]}
+            alt={`${openProject.title} screenshot ${imageIndex[openIndex] + 1}`}
+          />
+          {openProject.images.length > 1 && (
+            <div className="actions">
+              <button type="button" onClick={() => step(openIndex, -1)}>
                 Prev
               </button>
-              <button className="view-button" onClick={handleNextImageModal}>
+              <button type="button" onClick={() => step(openIndex, 1)}>
                 Next
               </button>
             </div>
-          </div>
-        </div>
+          )}
+        </Lightbox>
       )}
     </Container>
   );

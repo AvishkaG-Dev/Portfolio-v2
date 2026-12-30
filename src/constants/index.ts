@@ -1,48 +1,47 @@
-import sliit from "../assets/company/sliit.png";
-import school from "../assets/company/school.png";
-import tecciance from "../assets/company/tecciance.png";
-import acentura from "../assets/company/acentura.png";
-import logo99x from "../assets/company/99x.png";
-import addovation from "../assets/company/addovation.png";
-import digiratina from "../assets/company/digiratina.png";
-import soniclabs from "../assets/company/soniclabs.jpg";
+import sliit from "../assets/company/sliit.webp";
+import school from "../assets/company/school.webp";
+import tecciance from "../assets/company/tecciance.webp";
+import acentura from "../assets/company/acentura.webp";
+import logo99x from "../assets/company/99x.webp";
+import addovation from "../assets/company/addovation.webp";
+import digiratina from "../assets/company/digiratina.webp";
+import soniclabs from "../assets/company/soniclabs.webp";
 
-import masTransportation from "../assets/projects/mas-transportation.png";
-import SeConsultantsImage1 from "../assets/projects/sec1.png";
-import SeConsultantsImage2 from "../assets/projects/sec2.png";
-import SeConsultantsImage3 from "../assets/projects/sec3.png";
-import SeConsultantsImage4 from "../assets/projects/sec4.png";
-import SeConsultantsImage5 from "../assets/projects/sec5.png";
+import masTransportation from "../assets/projects/mas-transportation.webp";
+import SeConsultantsImage1 from "../assets/projects/sec1.webp";
+import SeConsultantsImage2 from "../assets/projects/sec2.webp";
+import SeConsultantsImage3 from "../assets/projects/sec3.webp";
+import SeConsultantsImage4 from "../assets/projects/sec4.webp";
+import SeConsultantsImage5 from "../assets/projects/sec5.webp";
 
-import trainManagementImage1 from "../assets/projects/train1.png";
-import trainManagementImage2 from "../assets/projects/train2.png";
-import trainManagementImage3 from "../assets/projects/train3.png";
-import trainManagementImage4 from "../assets/projects/train4.png";
-import trainManagementImage5 from "../assets/projects/train5.png";
-import niroggiImage from "../assets/projects/niroggi.png";
-import faceRecognizerImage from "../assets/projects/faceRecognizer.png";
-import ReactCourseProject1Img1 from "../assets/projects/ReactCoursePR1IMG1.png";
-import ReactCourseProject1Img2 from "../assets/projects/ReactCoursePR1IMG2.png";
+import trainManagementImage1 from "../assets/projects/train1.webp";
+import trainManagementImage2 from "../assets/projects/train2.webp";
+import trainManagementImage3 from "../assets/projects/train3.webp";
+import trainManagementImage4 from "../assets/projects/train4.webp";
+import trainManagementImage5 from "../assets/projects/train5.webp";
+import niroggiImage from "../assets/projects/niroggi.webp";
+import faceRecognizerImage from "../assets/projects/faceRecognizer.webp";
+import ReactCourseProject1Img1 from "../assets/projects/ReactCoursePR1IMG1.webp";
+import ReactCourseProject1Img2 from "../assets/projects/ReactCoursePR1IMG2.webp";
 
-import ReactCourseProject2Img1 from "../assets/projects/ReactCourseProject2Img1.png";
-import ReactCourseProject2Img2 from "../assets/projects/ReactCourseProject2Img2.png";
-import ReactCourseProject2Img3 from "../assets/projects/ReactCourseProject2Img3.png";
-import ReactCourseProject2Img4 from "../assets/projects/ReactCourseProject2Img4.png";
-import ReactCourseProject6Img1 from "../assets/projects/ReactCoursePR6IMG1.png";
-import ReactCourseProject6Img2 from "../assets/projects/ReactCoursePR6IMG2.png";
-import defaltImage from "../assets/projects/default.jpg";
-import capexImage1 from "../assets/projects/capex.png";
-import capexImage2 from "../assets/projects/capex2.png";
-import capexImage3 from "../assets/projects/capex3.png";
-import capexImage4 from "../assets/projects/capex4.png";
-import capexImage5 from "../assets/projects/capex5.png";
-import bbPortal1 from "../assets/projects/bbPortal1.png";
-import bbPortal2 from "../assets/projects/bbPortal2.png";
-import bbPortal3 from "../assets/projects/bbPortal3.png";
-import bbPortal4 from "../assets/projects/bbPortal4.png";
-import bbPortal5 from "../assets/projects/bbPortal5.png";
-import cc51 from "../assets/projects/cc51.png";
-import cc52 from "../assets/projects/cc52.png";
+import ReactCourseProject2Img1 from "../assets/projects/ReactCourseProject2Img1.webp";
+import ReactCourseProject2Img2 from "../assets/projects/ReactCourseProject2Img2.webp";
+import ReactCourseProject2Img3 from "../assets/projects/ReactCourseProject2Img3.webp";
+import ReactCourseProject2Img4 from "../assets/projects/ReactCourseProject2Img4.webp";
+import ReactCourseProject6Img1 from "../assets/projects/ReactCoursePR6IMG1.webp";
+import ReactCourseProject6Img2 from "../assets/projects/ReactCoursePR6IMG2.webp";
+import capexImage1 from "../assets/projects/capex.webp";
+import capexImage2 from "../assets/projects/capex2.webp";
+import capexImage3 from "../assets/projects/capex3.webp";
+import capexImage4 from "../assets/projects/capex4.webp";
+import capexImage5 from "../assets/projects/capex5.webp";
+import bbPortal1 from "../assets/projects/bbPortal1.webp";
+import bbPortal2 from "../assets/projects/bbPortal2.webp";
+import bbPortal3 from "../assets/projects/bbPortal3.webp";
+import bbPortal4 from "../assets/projects/bbPortal4.webp";
+import bbPortal5 from "../assets/projects/bbPortal5.webp";
+import cc51 from "../assets/projects/cc51.webp";
+import cc52 from "../assets/projects/cc52.webp";
 
 const education = [
   {
@@ -54,17 +53,11 @@ const education = [
     points: ["Graduated with honors.", "Specialized in Software Engineering."],
   },
   {
-    degree:
-      "G.C.E. Advanced Level - Dudley Senanayake Central College, Tholangamuwa  ",
-    institution: " Z-Score - 0.7844 ",
+    degree: "G.C.E. Advanced Level",
+    institution: "Dudley Senanayake Central College, Tholangamuwa",
     date: "2011 - 2018",
     icon: school,
-    points: [
-      "Selected for computer Science university of jaffna",
-      "Combined Mathematics - C",
-      "Physics - C",
-      "Chemistry - C",
-    ],
+    points: ["Selected for Computer Science at the University of Jaffna"],
   },
 ];
 
@@ -166,43 +159,26 @@ const experiences = [
   },
 ];
 
-const testimonials = [
-  {
-    testimonial:
-      "I thought it was impossible to make a website as beautiful as our product, but Rick proved me wrong.",
-    name: "Sara Lee",
-    designation: "CFO",
-    company: "Acme Co",
-    image: "https://randomuser.me/api/portraits/women/4.jpg",
-  },
-  {
-    testimonial:
-      "I've never met a web developer who truly cares about their clients' success like Rick does.",
-    name: "Chris Brown",
-    designation: "COO",
-    company: "DEF Corp",
-    image: "https://randomuser.me/api/portraits/men/5.jpg",
-  },
-  {
-    testimonial:
-      "After Rick optimized our website, our traffic increased by 50%. We can't thank them enough!",
-    name: "Lisa Wang",
-    designation: "CTO",
-    company: "456 Enterprises",
-    image: "https://randomuser.me/api/portraits/women/6.jpg",
-  },
-];
-
 // make sure you have corresponding images for each project
 
-const projects = [
+interface ProjectItem {
+  title: string;
+  description: string;
+  tags: string[];
+  Category: string;
+  images: string[];
+  githubLink?: string;
+  liveLink?: string;
+}
+
+const projects: ProjectItem[] = [
   {
     title: "AreaSim",
     description:
       "Workplace analytics and space-planning platform. Turns occupancy counts and staff surveys into floor-plan visuals and automated Word reports, with role-based access and subscription-gated modules.",
     tags: ["React", "Konva", ".NET", "Stripe"],
     Category: "Company Project — 99x",
-    images: [defaltImage],
+    images: [],
   },
   {
     title: "AddoShare",
@@ -210,17 +186,7 @@ const projects = [
       "IFS document management inside Microsoft Office. Word, Excel, PowerPoint and Outlook add-ins with SSO, version control and large-file handling in a multi-tenant setup.",
     tags: ["React", ".NET Core", "Microsoft Graph", "Cosmos DB", "Azure"],
     Category: "Company Project — Addovation",
-    images: [defaltImage],
-  },
-  {
-    title: "Capex",
-    description:
-      "Capital expenditure management web application for the CAPEX company. Enables users, agents, and administrators to request, review, and approve building/architectural modifications and new additions. Provides role-based workflows, versioned change requests, attachments, audit trails, and a modern TypeScript frontend.",
-    tags: ["TypeScript", "React"],
-    githubLink: "https://github.com/Capex-Org/Capex",
-    liveLink: "https://capex-xi.vercel.app/",
-    Category: "Side Project",
-    images: [capexImage1, capexImage2, capexImage3, capexImage4, capexImage5],
+    images: [],
   },
   {
     title: "BroadBand Portal (UK Project)",
@@ -261,7 +227,16 @@ const projects = [
     Category: "Company Project — Sonic Labs",
     images: [cc51, cc52],
   },
-
+  {
+    title: "Capex",
+    description:
+      "Capital expenditure management web application for the CAPEX company. Enables users, agents, and administrators to request, review, and approve building/architectural modifications and new additions. Provides role-based workflows, versioned change requests, attachments, audit trails, and a modern TypeScript frontend.",
+    tags: ["TypeScript", "React"],
+    githubLink: "https://github.com/Capex-Org/Capex",
+    liveLink: "https://capex-xi.vercel.app/",
+    Category: "Side Project",
+    images: [capexImage1, capexImage2, capexImage3, capexImage4, capexImage5],
+  },
   {
     title: "SE Consultants",
     description:
@@ -302,6 +277,77 @@ const projects = [
     ],
   },
   {
+    title: "Niroggi",
+    description:
+      "A child healthcare application that facilitates interviews with parents, coaches, and children to provide instructions and guidance, integrating various technologies to analyze interviews and verify that meetings adhere to company policies.",
+    tags: [
+      "Node.js",
+      "AWS S3",
+      "Microservices Architecture",
+      "AWS Comprehend",
+      "TypeScript",
+      "MySQL",
+      "JavaScript",
+      "Python",
+      "OpenAI",
+      "Microsoft DB",
+      "Zoom APIs",
+    ],
+    Category: "Company Project — Tecciance",
+    images: [niroggiImage],
+  },
+  {
+    title: "Viu Subscription",
+    description:
+      "Viu is a TV channel streaming application where we were involved in backend implementation using microservices architecture. We implemented 5 microservices using Spring Boot, ensuring efficient and scalable performance. The project also involved using AWS SQS for handling messaging services, MongoDB for storing unstructured data, and MySQL for managing relational data.",
+    tags: [
+      "Java Spring Boot",
+      "AWS SQS",
+      "MongoDB",
+      "MySQL",
+      "Microservices Architecture",
+      "GitLab",
+    ],
+    Category: "Company Project - Tecciance",
+    images: [],
+  },
+  {
+    title: "Central Number Pool",
+    description:
+      "A backend service that includes number generation and search services, as well as a scheduler. The number generation service creates a range of numbers based on requirements, which can then be moved from the pre-pool to the live pool.",
+    tags: ["Java", "Spring Boot", "DynamoDB"],
+    Category: "Company Project — Tecciance / Digiratina",
+    images: [],
+  },
+  {
+    title: "Transportation Web Application",
+    description:
+      "A transportation application for MAS that manages transportation across the company, including tracking and optimizing bookings. It handles transportation requests from employees and manages them through various roles within the MAS system.",
+    tags: ["React", "TypeScript", "Redux", "Material UI", "React Saga"],
+    Category: "Company Project — Acentura Inc",
+    images: [masTransportation],
+  },
+  {
+    title: "FaceRecognizer And Authenticater",
+    description:
+      "Developed an AI/ML model for user authentication through facial recognition, using libraries such as DeepFace, OpenCV, and Firebase. The system captured and processed images for real-time user authentication.",
+    tags: [
+      "Python",
+      "DeepFace",
+      "OpenCV",
+      "Firebase",
+      "Flask",
+      "pandas",
+      "pyttsx3",
+      "threading",
+      "requests",
+      "numpy",
+    ],
+    githubLink: "https://github.com/AvishkaG-Dev/FaceRecognizerAndAuthenticater",
+    Category: "University Project",
+    images: [faceRecognizerImage],
+  },
+  {
     title: "Tic-Tac-Toe Game",
     description:
       "A Tic-Tac-Toe game built as part of a React course, showcasing state management, component lifecycle, and interactivity in React. It was implemented using Vite for fast development and optimized performance.",
@@ -336,106 +382,6 @@ const projects = [
     Category: "React Course Project ",
     images: [ReactCourseProject1Img1, ReactCourseProject1Img2],
   },
-
-  {
-    title: "Niroggi",
-    description:
-      "A child healthcare application that facilitates interviews with parents, coaches, and children to provide instructions and guidance, integrating various technologies to analyze interviews and verify that meetings adhere to company policies.",
-    tags: [
-      "Node.js",
-      "AWS S3",
-      "Microservices Architecture",
-      "AWS Comprehend",
-      "TypeScript",
-      "MySQL",
-      "JavaScript",
-      "Python",
-      "OpenAI",
-      "Microsoft DB",
-      "Zoom APIs",
-    ],
-    Category: "Company Project — Tecciance",
-    images: [niroggiImage],
-  },
-  {
-    title: "Viu Subscription",
-    description:
-      "Viu is a TV channel streaming application where we were involved in backend implementation using microservices architecture. We implemented 5 microservices using Spring Boot, ensuring efficient and scalable performance. The project also involved using AWS SQS for handling messaging services, MongoDB for storing unstructured data, and MySQL for managing relational data.",
-    tags: [
-      "Java Spring Boot",
-      "AWS SQS",
-      "MongoDB",
-      "MySQL",
-      "Microservices Architecture",
-      "GitLab",
-    ],
-    Category: "Company Project - Tecciance",
-    images: [defaltImage],
-  },
-  {
-    title: "Central Number Pool",
-    description:
-      "A backend service that includes number generation and search services, as well as a scheduler. The number generation service creates a range of numbers based on requirements, which can then be moved from the pre-pool to the live pool.",
-    tags: ["Java", "Spring Boot", "DynamoDB"],
-    Category: "Company Project — Tecciance / Digiratina",
-    images: [defaltImage],
-  },
-  {
-    title: "Transportation Web Application",
-    description:
-      "A transportation application for MAS that manages transportation across the company, including tracking and optimizing bookings. It handles transportation requests from employees and manages them through various roles within the MAS system.",
-    tags: ["React", "TypeScript", "Redux", "Material UI", "React Saga"],
-    Category: "Company Project — Acentura Inc",
-    images: [masTransportation],
-  },
-  {
-    title: "FaceRecognizer And Authenticater",
-    description:
-      "Developed an AI/ML model for user authentication through facial recognition, using libraries such as DeepFace, OpenCV, and Firebase. The system captured and processed images for real-time user authentication.",
-    tags: [
-      "Python",
-      "DeepFace",
-      "OpenCV",
-      "Firebase",
-      "Flask",
-      "pandas",
-      "pyttsx3",
-      "threading",
-      "requests",
-      "numpy",
-    ],
-    githubLink: "https://github.com/AvishkaG-Dev/FaceRecognizerAndAuthenticater",
-    Category: "University Project",
-    images: [faceRecognizerImage],
-  },
 ];
 
-const certifications = [
-  {
-    name: "Frontend Developer (React)",
-    issuer: "HackerRank",
-    date: "2023-NOV-30",
-    description: "It covers topics like React, CSS, and JavaScript.",
-    link: "https://www.hackerrank.com/certificates/9c19847bd7dd",
-    image: [], // replace with the actual path or link to the certificate image
-  },
-  {
-    name: "Java (Basic)",
-    issuer: "HackerRank",
-    date: "2023-NOV-30",
-    description:
-      "It covers basic topics in Java language such as data structures, inheritance, exception handling.",
-    link: "https://www.hackerrank.com/certificates/2c4c1c7186a2",
-    image: [], // replace with the actual path or link to the certificate image
-  },
-  {
-    name: "SQL (Basic)",
-    issuer: "HackerRank",
-    date: "2023-NOV-30",
-    description: "It includes simple queries, relationships, and aggregators.",
-    link: "https://www.hackerrank.com/certificates/ef57da8b0bc8",
-    image: [], // replace with the actual path or link to the certificate image
-  },
-];
-
-export { education, experiences, projects, certifications, testimonials };
+export { education, experiences, projects };

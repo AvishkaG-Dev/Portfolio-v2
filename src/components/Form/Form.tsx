@@ -2,14 +2,14 @@ import { Container, ContainerSucces } from './styles'
 import { useForm, ValidationError } from '@formspree/react'
 import { toast } from 'react-toastify'
 import { useEffect, useState } from 'react'
-import validator from 'validator'
+import isEmail from 'validator/es/lib/isEmail'
 
 export function Form() {
   const [state, handleSubmit] = useForm('mdknrwrw')
   const [validEmail, setValidEmail] = useState(false)
   const [message, setMessage] = useState('')
   function verifyEmail(email: string) {
-    if (validator.isEmail(email)) {
+    if (isEmail(email)) {
       setValidEmail(true)
     } else {
       setValidEmail(false)
@@ -46,6 +46,8 @@ export function Form() {
       <form onSubmit={handleSubmit}>
         <input
           placeholder="Email"
+          aria-label="Email"
+          autoComplete="email"
           id="email"
           type="email"
           name="email"
@@ -58,6 +60,7 @@ export function Form() {
         <textarea
           required
           placeholder="Send a message to get started."
+          aria-label="Message"
           id="message"
           name="message"
           onChange={(e) => {

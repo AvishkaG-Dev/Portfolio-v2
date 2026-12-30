@@ -5,32 +5,41 @@ export const Container = styled.header`
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1.6rem;
   padding: 1.8rem 10rem;
-  
-  background-color: #21212150;
+
+  background-color: #212121d9;
   
   backdrop-filter: blur(6px);
 
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;
+  width: 100%;
   z-index: 1000;
+
+  .logo{
+    font-size: 2.4rem;
+    white-space: nowrap;
+  }
 
   nav{
     display: flex;
     align-items: center;
-    gap: 1.8rem;
+    gap: 0.8rem;
     a{
       color: #FFFF;
       padding: 0.6rem;
       font-family: 'Red Hat Display', sans-serif;
+      font-size: 1.4rem;
       font-weight: 500;
       text-transform: uppercase;
+      white-space: nowrap;
       transition: filter 0.25s;
 
       &.button{
         padding: 0.6rem 2rem;
+        color: var(--on-green);
       }
 
       &:hover{
@@ -40,9 +49,13 @@ export const Container = styled.header`
 
   }
 
-  .menu-container{
-    cursor: pointer;
-    padding: 0.6rem 0;
+  .menu-button{
+    display: none;
+    place-items: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    background: none;
+    z-index: 1;
   }
 
   .menu{
@@ -50,8 +63,7 @@ export const Container = styled.header`
     height: 0.2rem;
     background: #FFFF;
     position: relative;
-    cursor: pointer;
-    display: none;
+    display: block;
 
     &:before{
       bottom: 0.5rem;
@@ -90,15 +102,20 @@ export const Container = styled.header`
 
 
   input[type=checkbox] {
-    height: 0;
-    width: 0;
-    visibility: hidden;
-    outline: none;
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  input:focus-visible + label{
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
   }
 
   label {
     cursor: pointer;
-    text-indent: -9999px;
+    flex-shrink: 0;
+    font-size: 0; /* text is for screen readers */
     width: 55px;
     height: 30px;
     background: var(--green);
@@ -110,13 +127,6 @@ export const Container = styled.header`
     border-radius: 100px;
     position: relative;
     margin-left: auto;
-    right: 10px;
-  }
-
-  @media only screen and (max-width: 800px) {
-    label {
-    position: relative;
-   }
   }
 
   label:after {
@@ -146,11 +156,15 @@ export const Container = styled.header`
     transform: translateX(-100%);
   }
 
-  @media (max-width: 960px){
-    padding: 1.8rem 3rem;
+  @media (max-width: 1400px){
+    padding: 1.8rem 4rem;
+  }
 
-    .menu{
-      display: block;
+  @media (max-width: 1280px){
+    padding: 1.2rem 3rem;
+
+    .menu-button{
+      display: grid;
     }
 
     nav {
@@ -163,16 +177,16 @@ export const Container = styled.header`
       justify-content: center;
       align-items: center;
       position: fixed;
-      width: 100vw;
-      height: 100vh;
-      background: var(--blue);
+      width: 100%;
+      height: 100dvh;
       top: 0;
       left: 0;
       transition: opacity 0.25s;
-      background-color: var(--green);
+      background-color: #1b1b1b;
 
-      a.button{
-        background-color: var(--pink);
+      a{
+        font-size: 2rem;
+        padding: 1rem;
       }
 
       &.active{
@@ -181,5 +195,18 @@ export const Container = styled.header`
       }
     }
   }
-  
+
+  @media (max-width: 430px){
+    gap: 1rem;
+    padding: 1.2rem 1.6rem;
+
+    .logo{
+      font-size: 1.8rem;
+      margin-right: auto;
+    }
+
+    label{
+      margin-left: 0;
+    }
+  }
 `

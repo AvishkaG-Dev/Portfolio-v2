@@ -32,7 +32,7 @@ export const Container = styled.section`
   .vertical-timeline-element-subtitle {
     font-size: 1.5rem;
     font-weight: 600;
-    color: var(--lightGray);
+    color: var(--accent);
   }
 
   ul {
@@ -69,10 +69,9 @@ export const Container = styled.section`
     margin-bottom: 2rem; /* Space between timeline elements */
     /* Glass card look for timeline content */
     .vertical-timeline-element-content {
-      background: rgba(43, 43, 43, 0.6) !important;
-      border: 1px solid rgba(255, 255, 255, 0.06) !important;
+      background: var(--card) !important;
+      border: 1px solid var(--card-border) !important;
       border-radius: 1.2rem !important;
-      backdrop-filter: blur(8px);
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35) !important;
       transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
     }
@@ -80,7 +79,7 @@ export const Container = styled.section`
     .vertical-timeline-element-content:hover {
       transform: translateY(-4px);
       box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5) !important;
-      border-color: var(--pink) !important;
+      border-color: var(--green) !important;
     }
 
     .vertical-timeline-element-content-arrow {

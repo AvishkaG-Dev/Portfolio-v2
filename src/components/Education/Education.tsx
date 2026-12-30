@@ -1,29 +1,23 @@
-import React from "react";
 import {
   VerticalTimeline,
   VerticalTimelineElement,
 } from "react-vertical-timeline-component";
 import "react-vertical-timeline-component/style.min.css";
-import ScrollAnimation from "react-animate-on-scroll";
+import { Reveal } from "../Reveal/Reveal";
 import { Container } from "./styles";
 import { education } from "../../constants"; // Make sure to export this data from constants
 
 export function Education() {
   return (
     <Container id="Education">
-      <ScrollAnimation animateIn="fadeInLeft" animateOut="flipOutY">
+      <Reveal from="left">
         <h2>Education</h2>
-      </ScrollAnimation>
+      </Reveal>
 
       <div className="timeline-container">
         <VerticalTimeline lineColor="#23ce6b">
           {education.map((edu, index) => (
-            <ScrollAnimation
-              key={index}
-              animateIn="fadeInUp"
-             animateOut="fadeOutDown"
-              offset={50}
-            >
+            <Reveal key={index}>
               <VerticalTimelineElement
                 contentStyle={{ background: "#2b2b2b", color: "#23ce6b" }}
                 contentArrowStyle={{ borderRight: "8px solid #23ce6b" }}
@@ -40,6 +34,7 @@ export function Education() {
                       src={edu.icon}
                       alt={edu.institution}
                       className="timeline-image"
+                      loading="lazy"
                     />
                   </div>
                 }
@@ -60,7 +55,7 @@ export function Education() {
                   ))}
                 </ul>
               </VerticalTimelineElement>
-            </ScrollAnimation>
+            </Reveal>
           ))}
         </VerticalTimeline>
       </div>

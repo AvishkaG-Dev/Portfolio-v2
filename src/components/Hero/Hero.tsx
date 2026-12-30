@@ -1,69 +1,52 @@
-import { BrowserRouter } from "react-router-dom"
 import { Container } from "./styles"
-import ScrollAnimation from "react-animate-on-scroll"
+import { Reveal } from "../Reveal/Reveal"
 import Illustration from "../../assets/illustration.svg"
-import { NavHashLink } from "react-router-hash-link"
 import linkedin from '../../assets/linkedin.svg'
 import githubIcon from '../../assets/github.svg'
 import whatsapp from '../../assets/whatsapp.svg'
-import Hello from '../../assets/Hello.gif'
+import Hello from '../../assets/Hello.webp'
 import telegram from '../../assets/telegram.svg'
+
+const socialLinks = [
+  { href: "https://www.linkedin.com/in/avishka-chanaka-397148229/", icon: linkedin, name: "LinkedIn" },
+  { href: "https://github.com/AvishkaG-Dev", icon: githubIcon, name: "GitHub" },
+  { href: "https://wa.link/bv3qi3", icon: whatsapp, name: "WhatsApp" },
+  { href: "https://t.me/avishka99", icon: telegram, name: "Telegram" },
+]
+
 export function Hero() {
   return (
     <Container id="home">
       <div className="hero-text">
-        <ScrollAnimation animateIn="fadeInUp">
-          <p>Hello <img src={Hello} alt="Hello" width="20px"/>, I'm</p>
-        </ScrollAnimation>
-        <ScrollAnimation animateIn="fadeInUp" delay={0.2 * 1000}>
+        <Reveal>
+          <p>Hello <img src={Hello} alt="" width="20" height="20" />, I'm</p>
+        </Reveal>
+        <Reveal delay={100}>
           <h1>Avishka Chanaka</h1>
-        </ScrollAnimation>
-        <ScrollAnimation animateIn="fadeInUp" delay={0.4 * 1000}>
+        </Reveal>
+        <Reveal delay={200}>
           <h3>Senior Software Engineer</h3>
-        </ScrollAnimation>
-        <ScrollAnimation animateIn="fadeInUp" delay={0.6 * 1000}>
+        </Reveal>
+        <Reveal delay={300}>
           <p className="small-resume">Over 4 Years of Experience</p>
-        </ScrollAnimation>
-        <ScrollAnimation animateIn="fadeInUp" delay={0.8 * 1000}>
-          <BrowserRouter>
-            <NavHashLink smooth to="#contact" className="button">Contact</NavHashLink>
-          </BrowserRouter>
-        </ScrollAnimation>
-        <ScrollAnimation animateIn="fadeInUp" delay={1 * 1000}>
-      <div className="social-media"><a
-        href="https://www.linkedin.com/in/avishka-chanaka-397148229/"
-        target="_blank"
-        rel="noreferrer"
-      >
-        <img src={linkedin} alt="Linkedin" />
-      </a>
-        <a
-          href="https://github.com/AvishkaG-Dev"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <img src={githubIcon} alt="GitHub" />
-        </a>
-        <a
-          href="https://wa.link/bv3qi3"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <img src={whatsapp} alt="Whatsapp" />
-        </a>
-        <a
-          href="https://t.me/avishka99"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <img src={telegram} alt="telegram" />
-        </a></div>
-        </ScrollAnimation>
+        </Reveal>
+        <Reveal delay={400}>
+          <a href="#contact" className="button">Contact</a>
+        </Reveal>
+        <Reveal delay={500}>
+          <div className="social-media">
+            {socialLinks.map(({ href, icon, name }) => (
+              <a key={name} href={href} target="_blank" rel="noreferrer">
+                <img src={icon} alt={name} />
+              </a>
+            ))}
+          </div>
+        </Reveal>
       </div>
       <div className="hero-image">
-        <ScrollAnimation animateIn="fadeInRight" delay={1 * 1000}>
-          <img src={Illustration} alt="Ilustração" />
-        </ScrollAnimation>
+        <Reveal from="right" delay={300}>
+          <img src={Illustration} alt="" loading="lazy" />
+        </Reveal>
       </div>
     </Container>
   )

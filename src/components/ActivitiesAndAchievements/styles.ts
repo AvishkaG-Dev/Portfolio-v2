@@ -1,10 +1,10 @@
 import styled from "styled-components";
 export const Container = styled.section`
-  margin-top: 5rem;
+  margin-top: 12rem;
 
   h2 {
     text-align: center;
-    font-size: 3.5rem;
+    font-size: 3rem;
     margin-bottom: 2rem;
     color: var(--green);
   }
@@ -44,39 +44,38 @@ export const Container = styled.section`
   /* Swiper Styles */
   .mySwiper {
     width: 100%;
-    padding: 2rem 0;
+    padding: 2rem 0 5rem;
 
     .swiper-pagination-bullet {
       background-color: var(--green);
     }
 
     .swiper-pagination-bullet-active {
-      background-color: var(--pink);
+      background-color: var(--accent);
     }
   }
 
   .certificate-item {
     padding: 1rem;
-    background: rgba(43, 43, 43, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: var(--card);
+    border: 1px solid var(--card-border);
     border-radius: 1.2rem;
     display: flex;
     justify-content: center;
     align-items: center;
-    backdrop-filter: blur(8px);
+    box-sizing: border-box;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
     transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
 
     &:hover {
       transform: translateY(-4px);
       box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
-      border-color: var(--pink);
+      border-color: var(--green);
     }
 
     img {
       width: 100%;
-      max-height: 45rem;
-      height: auto;
+      height: 34rem;
       object-fit: contain;
       border-radius: 0.8rem;
       transition: transform 0.3s ease;

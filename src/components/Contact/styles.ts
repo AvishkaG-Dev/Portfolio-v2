@@ -1,20 +1,19 @@
 import styled from "styled-components";
 
 export const Container = styled.section`
-  margin-top: 10rem;
+  margin-top: 12rem;
 
   header {
     text-align: center;
     
     h2 {
       text-align: center;
-      font-size: 4rem;
-      color: var(--black); // Ensure the heading color is consistent
+      font-size: 3rem;
+      color: var(--green);
       margin-bottom: 1rem;
     }
 
     p {
-      color: var(--green);
       font-weight: 500;
       font-size: 1.6rem;
       margin-top: 0.5rem;
@@ -48,7 +47,7 @@ export const Container = styled.section`
       }
 
       a {
-        color: var(--black);
+        color: var(--on-green);
         font-weight: 500;
         font-size: 1.4rem;
         text-decoration: none; /* Remove default underline */

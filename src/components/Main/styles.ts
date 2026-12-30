@@ -15,8 +15,12 @@ export const Container = styled.main`
     z-index: -1;
   }
 
-  @media (max-width: 740px){
+  @media (max-width: 1400px){
     padding: 0 4rem;
+  }
+
+  @media (max-width: 740px){
+    padding: 0 2.4rem;
   }
 
   @media(max-width: 360px){

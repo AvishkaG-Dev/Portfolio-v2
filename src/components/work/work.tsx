@@ -1,29 +1,23 @@
-import React from "react";
 import {
   VerticalTimeline,
   VerticalTimelineElement,
 } from "react-vertical-timeline-component";
 import "react-vertical-timeline-component/style.min.css";
-import ScrollAnimation from "react-animate-on-scroll";
+import { Reveal } from "../Reveal/Reveal";
 import { Container } from "./styles";
 import { experiences } from "../../constants";
 
 export function Work() {
   return (
     <Container id="Work">
-      <ScrollAnimation animateIn="fadeInLeft" animateOut="flipOutY">
+      <Reveal from="left">
         <h2>Work Experience</h2>
-      </ScrollAnimation>
+      </Reveal>
 
       <div className="timeline-container">
         <VerticalTimeline lineColor="#23ce6b">
           {experiences.map((experience, index) => (
-            <ScrollAnimation
-              key={index}
-              animateIn="fadeInUp"
-              animateOut="fadeOutDown"
-              offset={50}
-            >
+            <Reveal key={index}>
               <VerticalTimelineElement
                 contentStyle={{ background: "#2b2b2b", color: "#23ce6b" }}
                 contentArrowStyle={{ borderRight: "8px solid #23ce6b" }}
@@ -40,6 +34,7 @@ export function Work() {
                       src={experience.icon}
                       alt={experience.company_name}
                       className="timeline-image"
+                      loading="lazy"
                     />
                   </div>
                 }
@@ -60,7 +55,7 @@ export function Work() {
                   ))}
                 </ul>
               </VerticalTimelineElement>
-            </ScrollAnimation>
+            </Reveal>
           ))}
         </VerticalTimeline>
       </div>

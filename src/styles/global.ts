@@ -6,9 +6,21 @@ export const GlobalStyle = createGlobalStyle`
     --black: #212121;
     --green: #23ce6b;
     --blue: #016fb9;
-    scroll-padding-top: 10rem;
+    --accent: #6cb8f0;
+    --card: rgba(43, 43, 43, 0.75);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --text: #ffffff;
+    --on-green: #10241a;
+    scroll-padding-top: 12rem;
+    scroll-behavior: smooth;
 
     &.light{
+      --green: #12803f;
+      --accent: #016fb9;
+      --card: rgba(255, 255, 255, 0.85);
+      --card-border: rgba(0, 0, 0, 0.1);
+      --text: #212121;
+      --on-green: #ffffff;
 
       body{
         transition: 0.5s;
@@ -22,16 +34,15 @@ export const GlobalStyle = createGlobalStyle`
 
       header.header-fixed{
         transition: 0.5s;
-        background-color: #f5f5f550;
-        a{
-          transition: 0.5s;
+        background-color: #f5f5f5d9;
+        nav a:not(.button){
           color: black;
         }
         .menu,.menu:before, .menu:after{
           background-color: var(--black); 
         }
         .menu.active{
-          background-color: rgba(555,555,555,0);
+          background-color: transparent;
         }
       }
 
@@ -93,7 +104,7 @@ export const GlobalStyle = createGlobalStyle`
     border: none;
     cursor: pointer;
     background-color: var(--green);
-    color: #FFFF;
+    color: var(--on-green);
     border-radius: 2rem;
     font-weight: 500;
     transition: filter 0.25s;
@@ -114,5 +125,31 @@ export const GlobalStyle = createGlobalStyle`
     // &::first-letter{
     //   color: var(--green);
     // }
+  }
+
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .reveal{
+    opacity: 0;
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+  .reveal-up{ transform: translateY(30px); }
+  .reveal-left{ transform: translateX(-30px); }
+  .reveal-right{ transform: translateX(30px); }
+  .reveal.shown{
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    :root{ scroll-behavior: auto; }
+    *, *::before, *::after{
+      animation: none !important;
+      transition: none !important;
+    }
+    .reveal{ opacity: 1; transform: none; }
   }
 `;

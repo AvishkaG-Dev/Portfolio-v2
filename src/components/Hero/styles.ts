@@ -1,8 +1,9 @@
 import styled from "styled-components";
 
 export const Container = styled.section`
-  padding-top: 15%;
+  padding-top: 18rem;
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 8rem;
   background: rgba(0,0,0,0);
@@ -21,17 +22,15 @@ export const Container = styled.section`
 
     
     p.small-resume {
-      margin-bottom: 5rem;
+      margin-bottom: 3rem;
     }
   }
-// New added
   .social-media{
     display: inline-flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding-top:5rem;
-    padding-left:1rem;
+    padding-top:3rem;
 
     img,span{
       font-size: 3rem;
@@ -41,7 +40,7 @@ export const Container = styled.section`
 
 
   .button{
-    margin-top: 5rem;
+    display: inline-block;
     padding: 1.4rem 6rem;
   }
 
@@ -54,7 +53,7 @@ export const Container = styled.section`
 
   @media(max-width: 960px){
     display: block;
-    margin-top: 15%;
+    padding-top: 16rem;
     .hero-text{
 
       h1{
@@ -66,11 +65,4 @@ export const Container = styled.section`
       display: none;
     }
   }
-
-  @media(max-width: 600px){
-    margin-top: 35%;
-  }
-  @media(max-width: 480px){
-    margin-top: 45%;
-  }
-`
+`;

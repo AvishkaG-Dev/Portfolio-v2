@@ -1,6 +1,7 @@
-import React from "react";
+import type { IconType } from "react-icons";
+import { SiMui, SiPostgresql, SiRedis, SiRedux, SiTailwindcss } from "react-icons/si";
 import { Container } from "./styles";
-import AvishkaChanaka from "../../assets/AvishkaChanaka.png";
+import AvishkaChanaka from "../../assets/AvishkaChanaka.webp";
 import reactIcon from "../../assets/react-icon.svg";
 import typescriptIcon from "../../assets/typescript-icon.svg";
 import vueIcon from "../../assets/vue-icon.svg";
@@ -29,157 +30,131 @@ import pythonIcon from "../../assets/python.svg";
 import NetCore from "../../assets/NETcore.svg";
 import Azure from "../../assets/Azure.svg";
 
-import ScrollAnimation from "react-animate-on-scroll";
+import { Reveal } from "../Reveal/Reveal";
 
-const frontendSkills = [
-  { src: reactIcon, alt: "React" },
-  { src: nextjsIcon, alt: "Next.js" },
-  { src: jsIcon, alt: "JavaScript" },
-  { src: typescriptIcon, alt: "TypeScript" },
-  { src: vueIcon, alt: "Vue" },
-  { src: htmlIcon, alt: "HTML" },
-  { src: cssIcon, alt: "CSS" },
-  { src: sassIcon, alt: "Sass" },
+interface Skill {
+  name: string;
+  src?: string;
+  Icon?: IconType;
+}
+
+const frontendSkills: Skill[] = [
+  { src: reactIcon, name: "React" },
+  { src: nextjsIcon, name: "Next.js" },
+  { src: jsIcon, name: "JavaScript" },
+  { src: typescriptIcon, name: "TypeScript" },
+  { src: vueIcon, name: "Vue" },
+  { src: htmlIcon, name: "HTML" },
+  { src: cssIcon, name: "CSS" },
+  { src: sassIcon, name: "Sass" },
+  { Icon: SiRedux, name: "Redux" },
+  { Icon: SiTailwindcss, name: "Tailwind CSS" },
+  { Icon: SiMui, name: "Material UI" },
 ];
 
-const backendSkills = [
-  { src: nodeIcon, alt: "Node.js" },
-  { src: nestjsIcon, alt: "Nest.js" },
-  { src: java, alt: "Java" },
-  { src: springBootIcon, alt: "Spring Boot" },
-  { src: pythonIcon, alt: "Python" },
-  { src: NetCore, alt: "NET Core" },
+const backendSkills: Skill[] = [
+  { src: nodeIcon, name: "Node.js" },
+  { src: nestjsIcon, name: "NestJS" },
+  { src: java, name: "Java" },
+  { src: springBootIcon, name: "Spring Boot" },
+  { src: pythonIcon, name: "Python" },
+  { src: NetCore, name: ".NET Core" },
 ];
 
-const databaseSkills = [
-  { src: mongoIcon, alt: "MongoDB" },
-  { src: mysqlIcon, alt: "MySQL" },
-  { src: dynamoDbIcon, alt: "DynamoDB" },
-  { src: firebaseIcon, alt: "Firebase" },
+const databaseSkills: Skill[] = [
+  { src: mongoIcon, name: "MongoDB" },
+  { src: mysqlIcon, name: "MySQL" },
+  { src: dynamoDbIcon, name: "DynamoDB" },
+  { src: firebaseIcon, name: "Firebase" },
+  { Icon: SiPostgresql, name: "PostgreSQL" },
+  { Icon: SiRedis, name: "Redis" },
+  { name: "SQL Server" },
+  { name: "Cosmos DB" },
 ];
 
-const toolsSkills = [
-  { src: gitHubIcon, alt: "GitHub" },
-  { src: gitLabIcon, alt: "GitLab" },
-  { src: bitBucket, alt: "Bitbucket" },
-  { src: awsIcon, alt: "AWS" },
-  { src: dockerIcon, alt: "Docker" },
-  { src: kubernetesIcon, alt: "Kubernetes" },
-  { src: jenkinsIcon, alt: "Jenkins" },
-  { src: Azure, alt: "Azure" },
+const toolsSkills: Skill[] = [
+  { src: gitHubIcon, name: "GitHub" },
+  { src: gitLabIcon, name: "GitLab" },
+  { src: bitBucket, name: "Bitbucket" },
+  { src: awsIcon, name: "AWS" },
+  { src: dockerIcon, name: "Docker" },
+  { src: kubernetesIcon, name: "Kubernetes" },
+  { src: jenkinsIcon, name: "Jenkins" },
+  { src: Azure, name: "Azure" },
 ];
 
-const createSkillElements = (skills: any[], delayOffset: number) =>
-  skills.map((skill, index) => (
-    <ScrollAnimation
-      key={index}
-      animateIn="fadeInUp"
-      animateOut="fadeOutDown"
-      delay={(delayOffset + index * 100) * 1}
-    >
-      <div className="hability">
-        <img src={skill.src} alt={skill.alt} />
-      </div>
-    </ScrollAnimation>
-  ));
+const skillGroups = [
+  { title: "Frontend", skills: frontendSkills },
+  { title: "Backend", skills: backendSkills },
+  { title: "Databases", skills: databaseSkills },
+  { title: "Tools & Platforms", skills: toolsSkills },
+];
 
 export function About() {
   return (
     <Container id="about">
       <div className="about-text">
-        <ScrollAnimation animateIn="fadeInLeft">
+        <Reveal from="left">
           <h2>About me</h2>
-        </ScrollAnimation>
-        <ScrollAnimation animateIn="fadeInLeft" delay={0.1 * 1000}>
+        </Reveal>
+        <Reveal from="left">
           <p>
-            Senior full-stack Software Engineer at <strong>99x</strong> with
-            over 4 years of hands-on experience designing and building
-            scalable web and mobile applications using <strong>React</strong>, <strong>Node.js</strong>,
-            <strong> TypeScript</strong>, <strong>.NET Core</strong>, and
-            <strong> Spring Boot</strong>.
+            Senior Full-Stack Software Engineer with{" "}
+            <strong>4+ years of experience</strong> designing and building
+            scalable web and mobile applications using{" "}
+            <strong>React, TypeScript, .NET Core and Node.js</strong>, with
+            additional experience in <strong>Java and Spring Boot</strong>.
+            Experienced in enterprise integrations, third-party APIs and cloud
+            solutions across <strong>Azure, AWS and Google Cloud</strong>.
           </p>
-        </ScrollAnimation>
-        <ScrollAnimation animateIn="fadeInLeft" delay={0.2 * 1000}>
+        </Reveal>
+        <Reveal from="left">
           <p>
-            Experienced in integrating complex systems, third-party APIs, and
-            enterprise workflows across <strong>Azure</strong>,{" "}
-            <strong>AWS</strong>, and <strong>Google Cloud</strong>{" "}
-            environments. Strong background in
-            <strong> microservices</strong>,{" "}
-            <strong>Microsoft Graph API</strong>, and <strong>OAuth 2.0</strong>
-            .
+            Strong background in{" "}
+            <strong>
+              microservices architecture, Microsoft Graph API, OAuth 2.0, clean
+              architecture and database management
+            </strong>
+            , including MySQL, MongoDB, DynamoDB and Cosmos DB.
           </p>
-        </ScrollAnimation>
-        <ScrollAnimation animateIn="fadeInLeft" delay={0.25 * 1000}>
+        </Reveal>
+        <Reveal from="left">
           <p>
-            Experienced in <strong>integrating AI services</strong> into
-            application workflows, and in using coding agents for features,
-            debugging, refactoring and testing while reviewing the generated
-            code for correctness, security and maintainability.
+            Experienced in{" "}
+            <strong>integrating AI services into application workflows</strong>{" "}
+            and applying{" "}
+            <strong>
+              AI-Driven Development Lifecycle (AI-DLC) principles
+            </strong>{" "}
+            to AI-assisted development. Uses coding agents to support feature
+            implementation, debugging, refactoring and testing, while reviewing
+            generated code for correctness, security and maintainability.
           </p>
-        </ScrollAnimation>
-        <ScrollAnimation animateIn="fadeInLeft" delay={0.3 * 1000}>
-          <p>
-            Database management across <strong>MySQL</strong>,{" "}
-            <strong>MongoDB</strong>,<strong> DynamoDB</strong>, and{" "}
-            <strong>Cosmos DB</strong>. Adept at crafting secure,
-            high-performance solutions with a focus on
-            <strong> clean architecture</strong>,{" "}
-            <strong>UI/UX excellence</strong>, and innovation-driven
-            development. Passionate about solving complex problems and
-            collaborating across teams to deliver impactful, production-ready
-            solutions.
-          </p>
-        </ScrollAnimation>
-        <ScrollAnimation animateIn="fadeInLeft" delay={0.4 * 1000}>
+        </Reveal>
+        <Reveal from="left">
           <h3>Skills</h3>
-        </ScrollAnimation>
+        </Reveal>
 
-        {/* Frontend Skills */}
-        <ScrollAnimation animateIn="fadeInUp" animateOut="fadeOutDown">
-          <div className="skill-category">
-            <h4>Frontend</h4>
-            <div className="hard-skills">
-              {createSkillElements(frontendSkills, 0.13)}
-            </div>
-          </div>
-        </ScrollAnimation>
-
-        {/* Backend Skills */}
-        <ScrollAnimation animateIn="fadeInUp" animateOut="fadeOutDown">
-          <div className="skill-category">
-            <h4>Backend</h4>
-            <div className="hard-skills">
-              {createSkillElements(backendSkills, 0.18)}
-            </div>
-          </div>
-        </ScrollAnimation>
-
-        {/* Database Skills */}
-        <ScrollAnimation animateIn="fadeInUp" animateOut="fadeOutDown">
-          <div className="skill-category">
-            <h4>Databases</h4>
-            <div className="hard-skills">
-              {createSkillElements(databaseSkills, 0.21)}
-            </div>
-          </div>
-        </ScrollAnimation>
-
-        {/* Tools & Platforms */}
-        <ScrollAnimation animateIn="fadeInUp" animateOut="fadeOutDown">
-          <div className="skill-category">
-            <h4>Tools & Platforms</h4>
-            <div className="hard-skills">
-              {createSkillElements(toolsSkills, 0.24)}
-            </div>
-          </div>
-        </ScrollAnimation>
+        {skillGroups.map(({ title, skills }) => (
+          <Reveal key={title} className="skill-category">
+            <h4>{title}</h4>
+            <ul className="hard-skills">
+              {skills.map(({ name, src, Icon }) => (
+                <li key={name}>
+                  {src && <img src={src} alt="" width="20" height="20" />}
+                  {Icon && <Icon size={20} aria-hidden="true" />}
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        ))}
       </div>
 
       <div className="about-image">
-        <ScrollAnimation animateIn="fadeInRight" delay={0.2 * 1000}>
-          <img src={AvishkaChanaka} alt="Avishka Chanaka" />
-        </ScrollAnimation>
+        <Reveal from="right">
+          <img src={AvishkaChanaka} alt="Avishka Chanaka" width="800" height="600" />
+        </Reveal>
       </div>
     </Container>
   );

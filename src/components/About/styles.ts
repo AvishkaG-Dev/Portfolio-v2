@@ -3,97 +3,74 @@ import styled from "styled-components";
 export const Container = styled.section`
   margin-top: 12rem;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
+  grid-template-columns: 3fr 2fr;
+  align-items: start;
+  gap: 4rem;
 
-  .hard-skills{
-    margin-top: 1.6rem;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1.8rem;
-  }
-  .hability{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    img{
-      width: 3.4rem;
-    }
-  }
-
-  h2{
-    display: inline-block;
+  h2 {
     margin-bottom: 2rem;
-    // border-bottom: 0.2rem solid var(--blue);
-    font-size :3rem;
-    margin-top: 0rem;
+    font-size: 3rem;
     color: var(--green);
   }
 
-  h3{
+  h3 {
     margin-top: 2rem;
     color: var(--green);
   }
 
-  p{
-    font-size: 1.8rem;
-    letter-spacing: 0.1rem;
-    font-weight: 500;
-  }
-  
-  
-
-  .about-image{
-    text-align: center;
-   img{
-     margin-top: 2rem;
-     width: 75%;
-     filter: grayscale(0);
-     transition: filter 0.5s;
-     &:hover{
-       filter: grayscale(0);
-     }
-   }
+  h4 {
+    margin-top: 1.6rem;
   }
 
-  @media only screen and (max-width: 480px) {
-    .about-image {
-      max-width: 100%;
-      margin-top: 4rem;
-      img{
-        margin-top: 2rem;
-        width: 100%;
-        filter: grayscale(0);
-        transition: filter 0.5s;
-        &:hover{
-          filter: grayscale(0);
-        }
-    }
+  p {
+    margin-bottom: 1.4rem;
+    font-size: 1.7rem;
+    line-height: 1.6;
   }
 
-  @media (max-width: 960px){
-    display: block;
-    text-align: center;
-    
-    .hard-skills{
-      justify-content: center;
-    }
-    .about-image{
+  .hard-skills {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+
+    li {
       display: flex;
-      max-width: 100%;
-      img{
-        margin-top: 2rem;
-        width: 100%;
-        filter: grayscale(0);
-        transition: filter 0.5s;
-        &:hover{
-          filter: grayscale(0);
-        }
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.6rem 1.2rem;
+      font-size: 1.4rem;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
     }
-    
-    
+
+    img {
+      object-fit: contain;
+    }
+
+    svg {
+      color: var(--accent);
+    }
   }
 
-`
+  .about-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 960px) {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+
+    .about-image {
+      order: -1;
+
+      img {
+        max-width: 28rem;
+        margin: 0 auto;
+      }
+    }
+  }
+`;

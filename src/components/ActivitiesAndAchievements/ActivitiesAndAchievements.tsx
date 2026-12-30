@@ -3,85 +3,79 @@ import { FaTrophy } from "react-icons/fa";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/pagination";
-import "swiper/css/autoplay";
 import { Pagination, Autoplay } from "swiper/modules";
 
-import DramaCertificate from "../../assets/Certificates/java.png";
-import DramaCertificate2 from "../../assets/Certificates/nodeJs.png";
-import BMICH from "../../assets/Achivements/BMICH.jpg";
-import Cadet from "../../assets/Achivements/cadet.jpg";
-import Cadet2 from "../../assets/Achivements/cadet2.jpg";
-import sliit from "../../assets/Achivements/sliit.jpg";
-import sliitColors from "../../assets/Achivements/sliitColors.jpg";
-import cricket1 from "../../assets/Achivements/Cricket1.jpg";
-import cricket2 from "../../assets/Achivements/Cricket2.jpg";
-import cricket3 from "../../assets/Achivements/Cricket3.jpg";
-import dramma from "../../assets/Achivements/dramma.jpg";
-import dramma2 from "../../assets/Achivements/dramma2.jpg";
-import dramma3 from "../../assets/Achivements/dramma3.jpg";
+import BMICH from "../../assets/Achivements/BMICH.webp";
+import Cadet from "../../assets/Achivements/cadet.webp";
+import Cadet2 from "../../assets/Achivements/cadet2.webp";
+import sliit from "../../assets/Achivements/sliit.webp";
+import sliitColors from "../../assets/Achivements/sliitColors.webp";
+import cricket1 from "../../assets/Achivements/Cricket1.webp";
+import cricket2 from "../../assets/Achivements/Cricket2.webp";
+import cricket3 from "../../assets/Achivements/Cricket3.webp";
+import dramma from "../../assets/Achivements/dramma.webp";
+import dramma2 from "../../assets/Achivements/dramma2.webp";
+import dramma3 from "../../assets/Achivements/dramma3.webp";
+
+const points = [
+  "Represented SLIIT University for global exposure at BMICH for final year research.",
+  "Deputy Head Prefect of the school in 2018.",
+  "Junior and Senior Prefect from 2015-2017",
+  "Participated in cadets",
+  "Played cricket, football, and athletics at school.",
+  "Participated in the school drama team.",
+];
+
+const certificates = [
+  { src: sliit, alt: "SLIIT certificate" },
+  { src: sliitColors, alt: "SLIIT Colours certificate" },
+  { src: BMICH, alt: "BMICH research certificate" },
+  { src: Cadet, alt: "Cadet certificate 1" },
+  { src: Cadet2, alt: "Cadet certificate 2" },
+  { src: dramma2, alt: "Drama certificate 1" },
+  { src: cricket1, alt: "Cricket certificate 1" },
+  { src: cricket2, alt: "Cricket certificate 2" },
+  { src: cricket3, alt: "Cricket certificate 3" },
+  { src: dramma, alt: "Drama certificate 2" },
+  { src: dramma3, alt: "Drama certificate 3" },
+];
+
+const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 export function ActivitiesAndAchievements() {
-  // Points for extracurricular activities and achievements
-  const points = [
-    "Represented SLIIT University for global exposure at BMICH for final year research.",
-    "Deputy Head Prefect of the school in 2018.",
-    "Junior and Senior Prefect from 2015-2017",
-    "Participated in cadets",
-    "Played cricket, football, and athletics at school.",
-    "Participated in the school drama team.",
-  ];
-
-  // List of certificate images (Replace with actual certificate images)
-  const certificateImages: string[] = [
-    sliit,sliitColors,BMICH,Cadet,Cadet2,dramma2,
-    cricket1,cricket2,cricket3,dramma,dramma3, DramaCertificate2, DramaCertificate, DramaCertificate2,
- 
-  ];
-
   return (
     <Container id="achievements">
-      <h2>Extracurricular Activities and Achievements</h2>
+      <h2>Activities and Achievements</h2>
 
-      {/* List of Achievements and Points */}
       <ul className="achievement-points">
-        {points.map((point, index) => (
-          <li key={index}>
+        {points.map((point) => (
+          <li key={point}>
             <FaTrophy className="icon" /> {point}
           </li>
         ))}
       </ul>
 
-      {/* Swiper Grid of Certificate Images */}
       <Swiper
         loop={true}
-        slidesPerView={3}
-        spaceBetween={30}
+        slidesPerView={1}
+        spaceBetween={20}
         pagination={{ clickable: true }}
-        autoplay={{ delay: 1000, disableOnInteraction: false }} // Set autoplay with 5-second delay
+        autoplay={
+          reduceMotion
+            ? false
+            : { delay: 4000, disableOnInteraction: false, pauseOnMouseEnter: true }
+        }
         breakpoints={{
-            480: {
-              slidesPerView: 1, // On small screens, show 1 slide per view
-              spaceBetween: 10,
-            },
-            768: {
-              slidesPerView: 2, // On tablets, show 2 slides per view
-              spaceBetween: 20,
-            },
-            1024: {
-              slidesPerView: 3, // On desktops, show 3 slides per view
-              spaceBetween: 30,
-            },
-            1280: {
-              slidesPerView: 4, // On larger desktops, show 4 slides per view
-              spaceBetween: 40,
-            },
-          }}
-        modules={[Pagination, Autoplay]} // Use Pagination and Autoplay modules
+          600: { slidesPerView: 2 },
+          1024: { slidesPerView: 3, spaceBetween: 30 },
+          1280: { slidesPerView: 4, spaceBetween: 30 },
+        }}
+        modules={[Pagination, Autoplay]}
         className="mySwiper"
       >
-        {certificateImages.map((image, index) => (
-          <SwiperSlide key={index} className="certificate-item">
-            <img src={image} alt={`Certificate ${index}`} />
+        {certificates.map(({ src, alt }) => (
+          <SwiperSlide key={alt} className="certificate-item">
+            <img src={src} alt={alt} loading="lazy" decoding="async" />
           </SwiperSlide>
         ))}
       </Swiper>

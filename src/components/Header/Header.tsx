@@ -1,72 +1,60 @@
+import { useEffect, useState } from "react";
 import { Container } from "./styles";
-import { BrowserRouter as Router } from "react-router-dom";
-import { NavHashLink, HashLink } from "react-router-hash-link";
-import { useState } from "react";
 import Resume from "../../assets/AvishkaGamageResume.pdf";
+
+const links = [
+  { href: "#home", label: "Home" },
+  { href: "#about", label: "About" },
+  { href: "#Work", label: "Experience" },
+  { href: "#Education", label: "Education" },
+  { href: "#project", label: "Projects" },
+  { href: "#certifications", label: "Certifications" },
+  { href: "#achievements", label: "Achievements" },
+  { href: "#contact", label: "Contact" },
+];
+
 export function Header() {
   const [isActive, setActive] = useState(false);
-  function toggleTheme() {
-    let html = document.getElementsByTagName("html")[0];
-    html.classList.toggle("light");
-  }
-  function closeMenu() {
-    setActive(false);
-  }
+  const [isLight, setLight] = useState(() => localStorage.getItem("theme") === "light");
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("light", isLight);
+    localStorage.setItem("theme", isLight ? "light" : "dark");
+  }, [isLight]);
+
   return (
     <Container className="header-fixed">
-      <Router>
-        <HashLink smooth to="#home" className="logo">
-          <span>{"<Avishka "}</span>
-          <span>{"Chanaka/>"}</span>
-        </HashLink>
-        <input
-          onChange={toggleTheme}
-          className="container_toggle"
-          type="checkbox"
-          id="switch"
-          name="mode"
-        />
-        <label htmlFor="switch">Toggle</label>
-        <nav className={isActive ? "active" : ""}>
-          <NavHashLink smooth to="#home" onClick={closeMenu}>
-            Home
-          </NavHashLink>
-          <NavHashLink smooth to="#about" onClick={closeMenu}>
-            About me
-          </NavHashLink>
-          <NavHashLink smooth to="#Work" onClick={closeMenu}>
-            Work Experience
-          </NavHashLink>
-          <NavHashLink smooth to="#Education" onClick={closeMenu}>
-            Education
-          </NavHashLink>
-          <NavHashLink smooth to="#project" onClick={closeMenu}>
-            Project
-          </NavHashLink>
-          <NavHashLink smooth to="#certifications" onClick={closeMenu}>
-            certifications
-          </NavHashLink>
-          <NavHashLink smooth to="#achievements" onClick={closeMenu}>
-            Activities And Achievements
-          </NavHashLink>
-
-          <NavHashLink smooth to="#contact" onClick={closeMenu}>
-            Contact
-          </NavHashLink>
-          <a href={Resume} download className="button">
-            Resume
+      <a href="#home" className="logo">
+        {"<Avishka Chanaka/>"}
+      </a>
+      <input
+        onChange={() => setLight(!isLight)}
+        checked={isLight}
+        type="checkbox"
+        id="switch"
+        name="mode"
+      />
+      <label htmlFor="switch">Light mode</label>
+      <nav id="main-nav" className={isActive ? "active" : ""}>
+        {links.map(({ href, label }) => (
+          <a key={href} href={href} onClick={() => setActive(false)}>
+            {label}
           </a>
-        </nav>
-        <div
-          aria-expanded={isActive ? "true" : "false"}
-          aria-haspopup="true"
-          aria-label={isActive ? "Fechar menu" : "Abrir menu"}
-          className={isActive ? "menu active" : "menu"}
-          onClick={() => {
-            setActive(!isActive);
-          }}
-        ></div>
-      </Router>
+        ))}
+        <a href={Resume} download="Avishka_Gamage_CV.pdf" className="button">
+          Resume
+        </a>
+      </nav>
+      <button
+        type="button"
+        aria-expanded={isActive}
+        aria-controls="main-nav"
+        aria-label={isActive ? "Close menu" : "Open menu"}
+        className="menu-button"
+        onClick={() => setActive(!isActive)}
+      >
+        <span className={isActive ? "menu active" : "menu"}></span>
+      </button>
     </Container>
   );
 }
