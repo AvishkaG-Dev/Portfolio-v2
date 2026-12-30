@@ -1,6 +1,6 @@
 import { Container, ContainerSucces } from './styles'
 import { useForm, ValidationError } from '@formspree/react'
-import { toast, ToastContainer } from 'react-toastify'
+import { toast } from 'react-toastify'
 import { useEffect, useState } from 'react'
 import validator from 'validator'
 
@@ -18,7 +18,7 @@ export function Form() {
   useEffect(() => {
     if (state.succeeded) {
       toast.success('Email successfully sent!', {
-        position: toast.POSITION.BOTTOM_LEFT,
+        position: 'bottom-left',
         pauseOnFocusLoss: false,
         closeOnClick: true,
         hideProgressBar: false,
@@ -37,7 +37,6 @@ export function Form() {
         >
           Back to the top
         </button>
-        <ToastContainer />
       </ContainerSucces>
     )
   }
@@ -78,7 +77,6 @@ export function Form() {
           Submit
         </button>
       </form>
-      <ToastContainer />
     </Container>
   )
 }
